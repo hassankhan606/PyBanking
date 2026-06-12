@@ -1,4 +1,4 @@
-# 🏦 PyBank — Digital Finance System v1.0
+# 🏦 PyBank — Digital Finance System v4.0
 
 > A full-featured personal banking & finance tracker built in Python.  
 > Terminal UI + Live Charts + Free APIs + SQLite + CSV/JSON export.
