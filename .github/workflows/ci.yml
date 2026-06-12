@@ -1,0 +1,36 @@
+name: PyBank CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run import check
+        run: |
+          python -c "from core.database import init_db; init_db(); print('DB OK')"
+          python -c "from core.app import App; print('App import OK')"
+          python -c "from modules.loans import calc_emi; r=calc_emi(100000,8,120); print('EMI OK:', round(r['emi'],2))"
+          python -c "from modules.calculator import calculate; print(calculate('2+2'))"

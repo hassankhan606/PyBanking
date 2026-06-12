@@ -1,0 +1,7 @@
+# PyBank — requirements
+# Install: pip install -r requirements.txt
+
+rich>=13.0
+requests>=2.31
+matplotlib>=3.7
+pandas>=2.0
